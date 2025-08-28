@@ -1,47 +1,105 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Resultados da Pesquisa</title> 
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resultados da Pesquisa</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-</head>
-<body class="bg-gray-100 text-gray-900">
-    <header class="bg-gray-900 text-white p-6 shadow-lg rounded-b-lg">
-        <div class="container mx-auto flex items-center justify-center">
-            <h1 class="text-3xl font-bold">Resultados da Pesquisa</h1>
-            <nav class="mt-4 sm:mt-0 ml-4">
-                <a href="{% url 'home' %}" class="text-gray-300 hover:text-white transition duration-300 ease-in-out"> Voltar para Home </a>
-            </nav>
+  </head>
+  <body class="bg-gray-100 font-sans leading-normal tracking-normal">
+    <header class="bg-white shadow-md">
+      <nav
+        class="container mx-auto px-6 py-4 flex justify-between items-center"
+      >
+        <div class="text-2xl font-bold text-gray-800">
+          <a href="#">Romope 83</a>
         </div>
+        <div>
+          <a
+            href="{% url 'home' %}"
+            class="text-gray-600 hover:text-gray-800 transition-colors duration-300"
+          >
+            Voltar para Home
+          </a>
+        </div>
+      </nav>
     </header>
-    <main class="container mx-auto p-6 mt-8 bg-white rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold mb-6 text-center">
-            {% if query %}
-                Resultados para: "{{ query }}"
-            {% else %}
-                Nenhum termo pesquisado
-            {% endif %}
-        </h2>
-        <div class="flex flex-wrap justify-center gap-6">
-            {% if resultados %}
-                {% for receita in resultados %}
-                    <div class="w-full sm:w-[calc(50%-1.5rem)] lg:w-[calc(33.333%-1.5rem)] bg-gray-50 p-6 rounded-lg shadow-mb hover:shadow-lg transition-shadow duration-300 ease-in-out">
-                        <img src="{{ receita.image.url }}" alt="[Imagem de {{ receita.title }}]" class="w-full h-48 object-cover rounded-md mb-4">
-                        <h3 class="text-xl font-bold mb-2 text-gray-800">{{ receita.title }}</h3>
-                        <p class="text-gray-600 mb-4">{{ receita.description|truncatewords:20 }}</p>
-                        <a href="{% url 'receita_detail' id=receita.id %}" class="text-orange-600 hover:text-orange-800 font-semibold">Ver Receita &rarr;</a>
-                    </div>
+
+    <main class="container mx-auto p-6 mt-8">
+      <h1 class="text-3xl font-bold mb-8 text-gray-800 text-center">
+        Resultados da Pesquisa
+      </h1>
+
+      {% if viagens %}
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {% for viagem in viagens %}
+        <div
+          class="bg-white rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden"
+        >
+          {% if viagem.imagem.url %}
+          <img
+            src="{{ viagem.imagem.url }}"
+            alt="Imagem de {{ viagem.titulo }}"
+            class="w-full h-48 object-cover"
+          />
+          {% endif %}
+
+          <div class="p-6">
+            <h2 class="text-2xl font-bold text-gray-800 mb-2">
+              {{ viagem.titulo }}
+            </h2>
+            <h3 class="text-lg text-gray-600 mb-4">{{ viagem.destino }}</h3>
+
+            <div class="text-gray-700 space-y-2">
+              <p><strong>Preço:</strong> R$ {{ viagem.preco }}</p>
+              <p>
+                <strong>Início:</strong> {{ viagem.data_inicio|date:"d/m/Y" }}
+              </p>
+              <p><strong>Fim:</strong> {{ viagem.data_fim|date:"d/m/Y" }}</p>
+              <p><strong>Descrição:</strong> {{ viagem.descricao }}</p>
+
+              {% if viagem.tipos.all %}
+              <p>
+                <strong>Estilos:</strong>
+                {% for tipo in viagem.tipos.all %}
+                <span
+                  class="bg-blue-200 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full"
+                  >{{ tipo.nome }}</span
+                >
                 {% endfor %}
-            {% else %}
-                    <p class="text-center text-gray-600">Nenhuma receita encontrada</p>
-            {% endif %}
+              </p>
+              {% endif %}
+            </div>
+          </div>
+          <div class="p-6 bg-gray-50 text-right">
+            <a
+              href="{% url 'viagem_detalhe' id=viagem.id %}"
+              class="text-blue-600 hover:underline font-semibold"
+            >
+              Ver Detalhes &rarr;
+            </a>
+          </div>
         </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="text-center py-12">
+        <p class="text-lg text-gray-600">
+          Nenhuma viagem encontrada com os critérios selecionados.
+        </p>
+        <a
+          href="{% url 'home' %}"
+          class="mt-4 inline-block text-blue-600 hover:underline"
+        >
+          Tentar outra pesquisa
+        </a>
+      </div>
+      {% endif %}
     </main>
+
     <footer class="mt-12 p-6 text-center text-gray-600">
-        <p  >&copy; 2025 Minhas Receitas - Ronaldo INC.</p>
+      <p>&copy; 2025 Romope 83.</p>
     </footer>
-</body>
+  </body>
 </html>
