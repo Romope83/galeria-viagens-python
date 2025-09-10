@@ -1,97 +1,73 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="pt-br">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{{ viagem.titulo }} - Romope 83</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-  </head>
-  <body class="bg-gray-100 font-sans leading-normal tracking-normal">
-    <header class="bg-white shadow-md">
-      <nav
-        class="container mx-auto px-6 py-4 flex justify-between items-center"
-      >
-        <div class="text-2xl font-bold text-gray-800">
-          <a href="#">Romope 83</a>
+{% extends "viagens/base.html" %} {% block title %}{{ viagem.titulo }} -
+Resultados da Pesquisa{%endblock %} {% block extra_menu_link %}
+<a
+  href="{% url 'home' %}"
+  class="text-gray-600 hover:text-gray-800 transition-colors duration-300"
+>
+  Voltar para Home
+</a>
+{%endblock %} {% block content %}
+<main class="container mx-auto p-6 mt-8">
+  {% if viagem %}
+  <article class="bg-white rounded-lg shadow-md overflow-hidden">
+    {% if viagem.imagem.url %}
+    <img
+      src="{{ viagem.imagem.url }}"
+      alt="Imagem de {{ viagem.titulo }}"
+      class="w-full h-96 object-cover"
+    />
+    {% endif %}
+
+    <div class="p-6 md:p-12">
+      <header class="mb-6 border-b pb-4">
+        <h1 class="text-4xl font-extrabold text-gray-800 mb-2">
+          {{ viagem.titulo }}
+        </h1>
+        <div class="text-gray-600 text-sm">
+          <p class="inline-block mr-4">Destino: **{{ viagem.destino }}**</p>
+          <p class="inline-block">Preço: **R$ {{ viagem.preco }}**</p>
         </div>
-        <div>
-          <a
-            href="{% url 'home' %}"
-            class="text-gray-600 hover:text-gray-800 transition-colors duration-300"
+        {% if viagem.tipos.all %}
+        <div class="mt-4">
+          {% for tipo in viagem.tipos.all %}
+          <span
+            class="bg-blue-200 text-blue-800 text-xs font-medium px-3 py-1 rounded-full"
+            >{{ tipo.nome }}</span
           >
-            Voltar para Home
-          </a>
+          {% endfor %}
         </div>
-      </nav>
-    </header>
-
-    <main class="container mx-auto p-6 mt-8">
-      {% if viagem %}
-      <article class="bg-white rounded-lg shadow-md overflow-hidden">
-        {% if viagem.imagem.url %}
-        <img
-          src="{{ viagem.imagem.url }}"
-          alt="Imagem de {{ viagem.titulo }}"
-          class="w-full h-96 object-cover"
-        />
         {% endif %}
+      </header>
 
-        <div class="p-6 md:p-12">
-          <header class="mb-6 border-b pb-4">
-            <h1 class="text-4xl font-extrabold text-gray-800 mb-2">
-              {{ viagem.titulo }}
-            </h1>
-            <div class="text-gray-600 text-sm">
-              <p class="inline-block mr-4">Destino: **{{ viagem.destino }}**</p>
-              <p class="inline-block">Preço: **R$ {{ viagem.preco }}**</p>
-            </div>
-            {% if viagem.tipos.all %}
-            <div class="mt-4">
-              {% for tipo in viagem.tipos.all %}
-              <span
-                class="bg-blue-200 text-blue-800 text-xs font-medium px-3 py-1 rounded-full"
-                >{{ tipo.nome }}</span
-              >
-              {% endfor %}
-            </div>
-            {% endif %}
-          </header>
+      <section class="prose max-w-none text-gray-700">
+        <p class="text-lg leading-relaxed">
+          {{ viagem.historia|linebreaksbr }}
+        </p>
+        <p class="text-gray-500 text-sm mt-8">
+          Data da Viagem: {{ viagem.data_inicio|date:"d/m/Y" }}.
+        </p>
+      </section>
+    </div>
+  </article>
 
-          <section class="prose max-w-none text-gray-700">
-            <p class="text-lg leading-relaxed">
-              {{ viagem.historia|linebreaksbr }}
-            </p>
-            <p class="text-gray-500 text-sm mt-8">
-              Data da Viagem: {{ viagem.data_inicio|date:"d/m/Y" }}.
-            </p>
-          </section>
-        </div>
-      </article>
-
-      <div class="mt-8 text-center">
-        <a
-          href="{% url 'home' %}"
-          class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-md transition-colors duration-300 shadow-lg"
-        >
-          &larr; Voltar para a Home
-        </a>
-      </div>
-      {% else %}
-      <div class="text-center py-12">
-        <p class="text-lg text-gray-600">Viagem não encontrada.</p>
-        <a
-          href="{% url 'home' %}"
-          class="mt-4 inline-block text-blue-600 hover:underline"
-        >
-          Voltar para a Home
-        </a>
-      </div>
-      {% endif %}
-    </main>
-
-    <footer class="mt-12 p-6 text-center text-gray-600">
-      <p>&copy; 2025 Romope 83.</p>
-    </footer>
-  </body>
-</html>
+  <div class="mt-8 text-center">
+    <a
+      href="{% url 'home' %}"
+      class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-md transition-colors duration-300 shadow-lg"
+    >
+      &larr; Voltar para a Home
+    </a>
+  </div>
+  {% else %}
+  <div class="text-center py-12">
+    <p class="text-lg text-gray-600">Viagem não encontrada.</p>
+    <a
+      href="{% url 'home' %}"
+      class="mt-4 inline-block text-blue-600 hover:underline"
+    >
+      Voltar para a Home
+    </a>
+  </div>
+  {% endif %}
+</main>
+{% endblock %}

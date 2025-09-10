@@ -1,138 +1,115 @@
-{%load static %}
+{% extends "viagens/base.html" %} {% block title %} Romope83 - Home{%endblock %}
+{% block content %} {% if viagens %}
+<section
+  class="relative h-[600px] bg-cover bg-center"
+  style="background-image: url('{{ viagens.0.imagem.url }}')"
+>
+  <div class="absolute inset-0 bg-black opacity-30"></div>
+</section>
+{% endif %}
 
-<!DOCTYPE html>
-<html lang="pt-br">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Romope - Viagens</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-  </head>
-  <body class="bg-gray-100 font-sans leading-normal tracking-normal">
-    <header class="bg-white shadow-md">
-      <nav
-        class="container mx-auto px-6 py-4 flex justify-between items-center"
+<form action="{% url 'pesquisar_viagens' %}" method="post">
+  {% csrf_token %}
+  <div
+    class="container mx-auto -mt-16 relative z-20 flex flex-wrap justify-center md:flex-nowrap bg-white p-4 md:p-6 rounded-lg shadow-xl gap-4"
+  >
+    <div class="w-full md:w-3/5">
+      <label for="location" class="block text-gray-700 font-semibold mb-1"
+        >País</label
       >
-        <div class="text-2xl font-bold text-gray-800">
-          <a href="#">Romope 83</a>
-        </div>
-      </nav>
-    </header>
-
-    {% if viagens %}
-    <section
-      class="relative h-[600px] bg-cover bg-center"
-      style="background-image: url('{{ viagens.0.imagem.url }}')"
-    >
-      <div class="absolute inset-0 bg-black opacity-30"></div>
-    </section>
-    {% endif %}
-
-    <form action="{% url 'pesquisar_viagens' %}" method="post">
-      {% csrf_token %}
-      <div
-        class="container mx-auto -mt-16 relative z-20 flex flex-wrap justify-center md:flex-nowrap bg-white p-4 md:p-6 rounded-lg shadow-xl gap-4"
+      <select
+        id="location"
+        name="lugar"
+        class="w-full p-2 border border-gray-300 rounded-md"
       >
-        <div class="w-full md:w-3/5">
-          <label for="location" class="block text-gray-700 font-semibold mb-1"
-            >País</label
-          >
-          <select
-            id="location"
-            name="lugar"
-            class="w-full p-2 border border-gray-300 rounded-md"
-          >
-            <option value="">Selecione o destino</option>
-            {% for viagem in viagens %}
-            <option value="{{ viagem.destino }}">{{ viagem.destino }}</option>
-            {% endfor %}
-          </select>
-        </div>
-        <div class="w-full md:w-2/5">
-          <label for="price" class="block text-gray-700 font-semibold mb-1"
-            >Custo da viagem</label
-          >
-          <select
-            id="price"
-            name="preco"
-            class="w-full p-2 border border-gray-300 rounded-md"
-          >
-            <option value="">Meu custo na viagem</option>
-            {% for viagem in viagens %}
-            <option value="{{ viagem.preco }}">R$ {{ viagem.preco }}</option>
-            {% endfor %}
-          </select>
-        </div>
-        <div>
-          <div class="w-full">
-            <label class="block text-gray-700 font-semibold mb-1">
-              Estilo
-            </label>
-            <div class="flex flex-wrap space-x-4">
-              {% for id, tipo in dicionario_tipos.items %}
-              <div class="flex items-center">
-                <input
-                  type="checkbox"
-                  id="estilo-{{ id }}"
-                  name="estilos[]"
-                  value="{{ id }}"
-                  class="rounded text-blue-600"
-                />
-                <label for="estilo-{{ id }}" class="ml-2 text-gray-700"
-                  >{{ tipo }}</label
-                >
-              </div>
-              {% endfor %}
-            </div>
-          </div>
-        </div>
-
-        <div class="w-full md:w-1/5 flex items-end">
-          <button
-            class="w-full bg-blue-600 text-white py-2.5 rounded-md hover:bg-blue-700 transition-colors font-semibold"
-          >
-            PESQUISAR
-          </button>
-        </div>
-      </div>
-    </form>
-
-    <section class="container mx-auto px-6 py-12">
-      <div class="flex items-center mb-6">
-        <span class="text-sm font-semibold text-gray-600 mr-4"
-          >ÚLTIMAS POSTAGENS</span
-        >
-        <span class="text-sm text-gray-500">What to carry when you travel</span>
-      </div>
-
-      <div class="relative">
-        <div class="flex overflow-x-auto space-x-6 pb-4">
-          {% for viagem in viagens %}
-          <div class="flex-shrink-0 w-64 md:w-96">
-            <a href="{% url 'viagem_detalhe' id=viagem.id %}">
-              {% if viagem.imagem.url %}
-              <img
-                src="{{ viagem.imagem.url }}"
-                alt="Imagem de {{ viagem.titulo }}"
-                class="w-full h-48 object-cover rounded-md"
-              />
-              {% endif %}
-            </a>
+        <option value="">Selecione o destino</option>
+        {% for viagem in viagens %}
+        <option value="{{ viagem.destino }}">{{ viagem.destino }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="w-full md:w-2/5">
+      <label for="price" class="block text-gray-700 font-semibold mb-1"
+        >Custo da viagem</label
+      >
+      <select
+        id="price"
+        name="preco"
+        class="w-full p-2 border border-gray-300 rounded-md"
+      >
+        <option value="">Meu custo na viagem</option>
+        {% for viagem in viagens %}
+        <option value="{{ viagem.preco }}">R$ {{ viagem.preco }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div>
+      <div class="w-full">
+        <label class="block text-gray-700 font-semibold mb-1"> Estilo </label>
+        <div class="flex flex-wrap space-x-4">
+          {% for id, tipo in dicionario_tipos.items %}
+          <div class="flex items-center">
+            <input
+              type="checkbox"
+              id="estilo-{{ id }}"
+              name="estilos[]"
+              value="{{ id }}"
+              class="rounded text-blue-600"
+            />
+            <label for="estilo-{{ id }}" class="ml-2 text-gray-700"
+              >{{ tipo }}</label
+            >
           </div>
           {% endfor %}
         </div>
-
-        <button
-          class="absolute left-0 top-1/2 -translate-y-1/2 bg-gray-200 p-2 rounded-full shadow-md text-gray-600 hover:bg-gray-300 transition-colors"
-        >
-          &lt;
-        </button>
-        <button
-          class="absolute right-0 top-1/2 -translate-y-1/2 bg-gray-200 p-2 rounded-full shadow-md text-gray-600 hover:bg-gray-300 transition-colors"
-        >
-          &gt;
-        </button>
       </div>
-    </section>
-  </body>
-</html>
+    </div>
+
+    <div class="w-full md:w-1/5 flex items-end">
+      <button
+        class="w-full bg-blue-600 text-white py-2.5 rounded-md hover:bg-blue-700 transition-colors font-semibold"
+      >
+        PESQUISAR
+      </button>
+    </div>
+  </div>
+</form>
+
+<section class="container mx-auto px-6 py-12">
+  <div class="flex items-center mb-6">
+    <span class="text-sm font-semibold text-gray-600 mr-4"
+      >ÚLTIMAS POSTAGENS</span
+    >
+    <span class="text-sm text-gray-500">What to carry when you travel</span>
+  </div>
+
+  <div class="relative">
+    <div class="flex overflow-x-auto space-x-6 pb-4">
+      {% for viagem in viagens %}
+      <div class="flex-shrink-0 w-64 md:w-96">
+        <a href="{% url 'viagem_detalhe' id=viagem.id %}">
+          {% if viagem.imagem.url %}
+          <img
+            src="{{ viagem.imagem.url }}"
+            alt="Imagem de {{ viagem.titulo }}"
+            class="w-full h-48 object-cover rounded-md"
+          />
+          {% endif %}
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+
+    <button
+      class="absolute left-0 top-1/2 -translate-y-1/2 bg-gray-200 p-2 rounded-full shadow-md text-gray-600 hover:bg-gray-300 transition-colors"
+    >
+      &lt;
+    </button>
+    <button
+      class="absolute right-0 top-1/2 -translate-y-1/2 bg-gray-200 p-2 rounded-full shadow-md text-gray-600 hover:bg-gray-300 transition-colors"
+    >
+      &gt;
+    </button>
+  </div>
+</section>
+{% endblock %}
